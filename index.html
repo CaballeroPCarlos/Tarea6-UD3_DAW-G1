@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="pag">
+        <main class="main">
+
+            <header class="encabezado">
+                <div class="encabezado-grupo">
+                    <div class="logo"> ✓ </div>
+                    <h2> Lista de Tareas </h2>
+                </div>
+
+                <div id="contador" class="counter"> 0 Pendientes </div>
+            </header>
+
+            <div class="cuerpo">
+
+                <!-- Panel izquierdo -->
+                <div class="panel">
+
+                    <form id="formulario" class="panel">
+                        <div class="field">
+                            <input id="entrada" type="text" placeholder="Escriba una tarea…" required>
+                            <div class="hint"> Enter ↵ </div>
+                        </div>
+
+                        <button type="submit" class="btnPrimario small">
+                            Añadir
+                        </button>
+                    </form>
+
+                    <button id="limpiarCompletadas" type="button" class="btnPrimario">
+                        Limpiar completadas
+                    </button>
+                </div>
+
+                <!-- Panel derecho -->
+                <div class="panel">
+
+                    <div class="filters">
+                        <div>Filtros:</div>
+                        <button aria-pressed="true" data-filtro="todas">Todas</button>
+                        <button aria-pressed="false" data-filtro="pendientes">Pendientes</button>
+                        <button aria-pressed="false" data-filtro="completadas">Completadas</button>
+                    </div>
+
+                    <hr>
+
+                    <ul id="lista"></ul>
+
+                    <!-- ✅ Esto ahora funciona -->
+                    <div id="vacio" class="empty" hidden>
+                        No hay tareas. ¡Crea la primera!
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

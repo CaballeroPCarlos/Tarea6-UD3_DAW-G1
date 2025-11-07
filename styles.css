@@ -1,0 +1,283 @@
+/* General */
+
+html,
+body {
+    overflow-x: auto;
+    background-attachment: fixed;
+    font-size: 1.05rem;
+}
+
+body {
+    font-family: "Segoe UI", Inter;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Encabezado */
+
+.pag {
+    display: flex;
+}
+
+.main {
+    padding: 40px 120px;
+    width: 100%;
+}
+
+.encabezado {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.encabezado-grupo {
+    display: flex;
+    flex-direction: row;
+    min-width: 200px;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #106efc;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    user-select: none;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.counter {
+    color: #6c757d;
+    font-size: .95rem;
+}
+
+/* Cuerpo */
+
+.cuerpo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    padding: 10px 0px;
+}
+
+.cuerpo>* {
+    box-sizing: border-box;
+}
+
+/* Proporción 2:1 */
+.cuerpo> :first-child {
+    flex: 1 1 0;
+}
+
+.cuerpo> :nth-child(2) {
+    flex: 2 1 0;
+}
+
+/* Columna Izquierda */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.panel form {
+    display: flex;
+    gap: 15px;
+}
+
+.field {
+    position: relative;
+    min-width: 230px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 46px 14px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+input[type="text"]:focus {
+    border-color: #106efc;
+}
+
+.hint {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: .85rem;
+    pointer-events: none;
+}
+
+.btnPrimario,
+.filters button {
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, border 0.3s;
+    max-width: 190px;
+}
+
+.btnPrimario {
+    background-color: #106efc;
+    border: 2px solid transparent;
+    color: white;
+}
+
+.filters button {
+    border: 2px solid #e5e7eb;
+}
+
+.btnPrimario.small {
+    max-width: min-content;
+}
+
+.btnPrimario:hover,
+.filters button:hover {
+    border: 2px solid #106efc;
+}
+
+.filters button[aria-pressed="true"] {
+    border: 2px solid #106efc;
+}
+
+.btnPrimario:hover {
+    border: 2px solid #106efc;
+    background-color: #3b89ff;
+}
+
+/* Columna Derecha */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filters {
+    align-items: center;
+}
+
+.panel .filters {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+@media screen and (max-width: 600px) {
+    .main {
+        padding: 40px 40px;
+    }
+}
+
+/* Contenido */
+
+ul#lista {
+    list-style: none;
+    margin: 0;
+    padding: 0px 8px;
+    max-height: 60dvh;
+    overflow: auto;
+    min-width: 250px;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: background-color .15s ease, border .15s ease;
+}
+
+.check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #e5e7eb;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.check[data-checked="true"] {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, .08);
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.texto {
+    overflow-wrap: anywhere;
+}
+
+.texto.completada {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.acciones {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.icono {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.icono:hover {
+    border: 1px solid #ef4444;
+}
+
+.icono.eliminar {
+    color: #ef4444;
+}
+
+.empty {
+    text-align: center;
+    color: #6c757d;
+}
